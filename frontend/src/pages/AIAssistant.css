@@ -14,6 +14,70 @@
   border-top: 1px solid var(--border-color);
 }
 
+/* Collapsed rails unmount — only top-bar History / Context restore them */
+.posy-chat-shell--collapse-left {
+  grid-template-columns: minmax(0, 1fr) 304px;
+}
+
+.posy-chat-shell--collapse-right {
+  grid-template-columns: 248px minmax(0, 1fr);
+}
+
+.posy-chat-shell--collapse-left.posy-chat-shell--collapse-right {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.posy-rail-toggle {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.posy-rail-toggle:hover {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+
+.posy-rail-toggle--ghost {
+  width: auto;
+  height: 28px;
+  padding: 0 var(--s-8);
+  gap: var(--s-4);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.posy-rail-toggle--ghost:hover {
+  border-color: color-mix(in srgb, var(--accent-primary) 45%, var(--border-color));
+  color: var(--accent-primary);
+}
+
+.posy-stage-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--s-16);
+  min-width: 0;
+}
+
+.posy-stage-rail-toggles {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  flex-shrink: 0;
+}
+
 .posy-left-rail,
 .posy-right-context {
   background: color-mix(in srgb, var(--bg-secondary) 88%, var(--bg-primary));
@@ -72,6 +136,19 @@
 .posy-new-chat-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.posy-new-chat-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  width: 100%;
+  min-width: 0;
+}
+
+.posy-new-chat-row .posy-new-chat-btn {
+  flex: 1;
+  min-width: 0;
 }
 
 .posy-left-section {
@@ -226,6 +303,7 @@
   align-items: center;
   justify-content: flex-start;
   padding: 0 var(--s-24);
+  min-width: 0;
 }
 
 .posy-breadcrumbs {
@@ -257,36 +335,43 @@
 
 .posy-guidance-strip {
   margin: var(--s-16) var(--s-24) 0;
-  padding: var(--s-10) var(--s-12);
-  border: 1px solid color-mix(in srgb, var(--accent-primary) 18%, var(--border-color));
+  padding: var(--s-16) var(--s-20);
+  min-height: 56px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 22%, var(--border-color));
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--accent-highlight) 32%, var(--bg-secondary));
+  background: color-mix(in srgb, var(--accent-highlight) 38%, var(--bg-secondary));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s-12);
+  gap: var(--s-16);
 }
 
 .posy-guidance-strip p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 16px;
+  font-size: 13px;
+  line-height: 22px;
+  max-width: 56rem;
 }
 
 .posy-guidance-strip strong {
   color: var(--text-primary);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 22px;
 }
 
 .posy-guidance-link {
   border: 0;
   background: transparent;
   color: color-mix(in srgb, var(--accent-primary) 84%, var(--text-primary));
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 500;
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .posy-guidance-link:hover {
@@ -633,15 +718,21 @@
 }
 
 .posy-context-search-row {
-  height: 32px;
+  min-height: 36px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   background: var(--bg-primary);
   display: flex;
   align-items: center;
   gap: var(--s-8);
-  padding: 0 var(--s-8);
+  padding: var(--s-4) var(--s-8);
   color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.posy-context-search-row .posy-rail-toggle--context-search {
+  flex-shrink: 0;
+  margin-right: -2px;
 }
 
 .posy-context-search-row input {
@@ -655,6 +746,29 @@
 
 .posy-context-search-row input:focus {
   outline: none;
+}
+
+.posy-context-middle {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+  overflow: hidden;
+}
+
+.posy-context-library-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.posy-context-library-header .posy-context-library-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  flex-shrink: 0;
 }
 
 .posy-right-section {
@@ -693,6 +807,22 @@
   gap: var(--s-8);
   max-height: 180px;
   overflow-y: auto;
+}
+
+.posy-context-list--active {
+  max-height: 140px;
+  flex-shrink: 0;
+}
+
+.posy-context-list--library {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+
+.posy-right-section-header .posy-context-library-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .posy-context-item {
@@ -797,12 +927,50 @@
   color: var(--text-secondary);
 }
 
-.posy-upload-context-btn span {
+.posy-upload-context-btn--compact {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--s-8);
+  padding: var(--s-8);
+  flex-shrink: 0;
+  text-align: left;
+}
+
+.posy-upload-context-btn--compact .posy-upload-context-text {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--s-4);
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.posy-upload-context-btn--compact .posy-upload-context-title {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.posy-upload-context-btn--compact .posy-upload-context-hint {
+  display: block;
+  width: 100%;
+  margin: 0;
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+/* Non-compact (legacy) upload block */
+.posy-upload-context-btn:not(.posy-upload-context-btn--compact) span {
   font-size: 12px;
   line-height: 16px;
 }
 
-.posy-upload-context-btn small {
+.posy-upload-context-btn:not(.posy-upload-context-btn--compact) small {
   font-size: 11px;
   line-height: 16px;
   color: var(--text-muted);
@@ -916,6 +1084,18 @@
     grid-template-columns: 216px minmax(0, 1fr) 280px;
   }
 
+  .posy-chat-shell--collapse-left {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  .posy-chat-shell--collapse-right {
+    grid-template-columns: 216px minmax(0, 1fr);
+  }
+
+  .posy-chat-shell--collapse-left.posy-chat-shell--collapse-right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .posy-empty-stage h2 {
     font-size: 36px;
     line-height: 40px;
@@ -930,6 +1110,18 @@
 @media (max-width: 1080px) {
   .posy-chat-shell {
     grid-template-columns: 208px minmax(0, 1fr);
+  }
+
+  .posy-chat-shell--collapse-left {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .posy-chat-shell--collapse-right {
+    grid-template-columns: 208px minmax(0, 1fr);
+  }
+
+  .posy-chat-shell--collapse-left.posy-chat-shell--collapse-right {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .posy-right-context {
