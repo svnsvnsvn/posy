@@ -20,6 +20,7 @@ import {
   PanelLeft,
 } from 'lucide-react';
 import './AIAssistant.css';
+import IssueDescriptionMarkdown from '../components/IssueDescriptionMarkdown';
 import { scheduleClientFilterSearchLog } from '../utils/clientSearchActivity';
 
 const HISTORY_SIDEBAR_KEY = 'posy:chat-history-collapsed';
@@ -808,7 +809,14 @@ function AIAssistant() {
                   <article key={message.id} className={`posy-message ${message.role}`}>
                     <div className="posy-message-avatar">{message.role === 'user' ? <User size={14} /> : 'A'}</div>
                     <div className="posy-message-body">
-                      <p className="posy-message-text">{message.content}</p>
+                      {message.role === 'assistant' ? (
+                        <IssueDescriptionMarkdown
+                          text={message.content}
+                          className="posy-message-text posy-message-markdown"
+                        />
+                      ) : (
+                        <p className="posy-message-text">{message.content}</p>
+                      )}
                       {message.sources && message.sources.length > 0 && (
                         <div className="posy-source-row">
                           {message.sources.map((source, index) => (
