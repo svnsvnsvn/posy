@@ -10,7 +10,6 @@ Teams upload their files, organize them into workspaces, and ask questions about
 
 - Project title: Posy
 - Team members: Ann Ubaka, Brittany Lee, Eltonia Leonard
-- Repository: [DigitalAssistantPosy/DigitalAssistant_Lee_Leonard_Ubaka](https://github.com/DigitalAssistantPosy/DigitalAssistant_Lee_Leonard_Ubaka)
 - Deployed system: local Docker deployment is documented below; no public deployment link is included in this repository
 
 ## System Description
