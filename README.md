@@ -1,215 +1,85 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Wide banner for Posy showing the product name and visual branding, representing an internal assistant that helps teams search, organize, and ask questions about their own documents." width="100%" />
+  <img src="docs/banner.png" alt="The Posy sign in page, with a crayon drawing of a pink flower next to the form" width="100%" />
 </p>
 
-**Posy** is an internal assistant for team documents.
+# Posy
 
-Teams upload their files, organize them into workspaces, and ask questions about that content. Responses are based on workspace documents instead of general web knowledge.
+Posy answers questions from your team's own documents. You upload files to a shared workspace, pick the ones you care about and ask. The answer comes back with the documents it used.
 
-## Project Title And Team Members
+A posy is a small bouquet. It's also an old word for a short line engraved inside a ring.
 
-- Project title: Posy
-- Team members: Ann Ubaka, Brittany Lee, Eltonia Leonard
-- Deployed system: local Docker deployment is documented below; no public deployment link is included in this repository
+Ann Ubaka, Brittany Lee and Eltonia Leonard built it as their senior capstone at Jacksonville University.
 
-## System Description
+## What it does
 
-Teams often store procedures, notes, and reference material across many files. Finding the right detail can take time, and answers are inconsistent when knowledge only lives in individual team members.
+- **Chat** with the documents you select. Past conversations are saved.
+- **Search** for the exact words in any document.
+- **Suggest a folder** for each new upload and flag near copies of files you already have.
+- **Track tasks** with assignees and due dates, and suggest reminders from what your documents say.
+- **Share workspaces** with roles, invitations, notifications and an activity log.
 
-Posy indexes uploaded documents, supports keyword and semantic search, and lets users chat using selected files as context. The system also includes workspace collaboration, tasks, reminders, and audit logging.
+## How it works
 
-## Why This Product Matters
+1. An upload goes to object storage and a Celery job picks it up.
+2. The job pulls out the text and splits it into 500 character chunks that overlap by 100.
+3. Each chunk is turned into an embedding and saved in Postgres.
+4. When you ask something, Posy finds the closest chunks by meaning and by keyword.
+5. A language model writes the answer from those chunks. If no model is set up, Posy shows you the matching passages instead.
 
-- Keeps internal data in the team's own environment.
-- Limits chat responses to uploaded workspace documents.
-- Supports multi-user workflows: roles, notifications, assignments, and activity logs.
-- Combines retrieval, organization, and task workflows in one system.
+Embeddings run locally by default with `all-MiniLM-L6-v2`. If you turn on a language model, the passages it needs are sent to that provider.
 
-## Core Features And Functionality
+| Part | Built with |
+|---|---|
+| Frontend | React 18 |
+| API | FastAPI, SQLAlchemy |
+| Data | PostgreSQL with pgvector |
+| Background jobs | Celery, Redis |
+| Files | Any S3 compatible storage |
+| Embeddings | Sentence Transformers, or Voyage AI |
+| Answers | Anthropic, OpenAI or Azure OpenAI |
 
-- Document upload and storage for PDF, DOCX, TXT, and other supported files
-- Workspace-based collaboration with member roles and invitations
-- Hierarchical document organization using containers and default workspace folders
-- Semantic and keyword search across indexed document content
-- AI assistant conversations grounded in selected documents
-- Conversation history with source-aware responses
-- AI-assisted container suggestions for incoming documents
-- Duplicate detection using embedding similarity
-- Task and deadline tracking with assignees and status history
-- Reminder extraction and AI-assisted follow-up hints from task and document content
-- Dashboard activity views, notifications, and audit logging
-- Fallback retrieval mode when LLM refinement is disabled
+## Run it
 
-## System Architecture And Technical Approach
+You need Docker, a Postgres database with pgvector (we used Supabase) and an S3 compatible bucket.
 
-Posy uses a React frontend and a FastAPI backend. Data is stored in PostgreSQL with pgvector for semantic retrieval. Background jobs (indexing, embedding refresh, reminders) run with Celery and Redis. Documents are chunked and embedded so retrieval can find relevant passages before response generation.
+1. Turn on pgvector in your database by running `backend/init-pgvector.sql`.
+2. Create `backend/.env`:
 
-At a high level, the flow is:
+   ```bash
+   DATABASE_URL=postgresql://user:password@host:5432/dbname
+   JWT_SECRET=a-long-random-string
 
-1. A user uploads a document into a workspace.
-2. The backend stores metadata and queues indexing.
-3. Celery extracts text, chunks content, generates embeddings, and stores retrievable fragments.
-4. Search and chat use those chunks to retrieve relevant context.
-5. Posy answers from that retrieved context, with a retrieval-only fallback available when needed.
+   STORAGE_TYPE=s3
+   STORAGE_BUCKET=documents
+   S3_ENDPOINT_URL=
+   S3_REGION=auto
+   S3_ACCESS_KEY_ID=
+   S3_SECRET_ACCESS_KEY=
 
-## Technologies Used
+   # Optional. Without these, chat returns passages instead of written answers.
+   SUMMARY_LLM_PROVIDER=anthropic
+   SUMMARY_LLM_API_KEY=
+   SUMMARY_LLM_MODEL=
+   ```
 
-### Backend
+3. Start everything:
 
-- FastAPI
-- SQLAlchemy
-- PostgreSQL
-- pgvector
-- Celery
-- Redis
-- boto3 / MinIO / S3-compatible object storage
-- Sentence Transformers
-- scikit-learn
-- PyTorch
+   ```bash
+   docker compose up --build
+   ```
 
-### Frontend
+4. Open [localhost:3000](http://localhost:3000) and create an account.
 
-- React 18
-- React Router
-- lucide-react
-- Tailwind CSS tooling
-- react-scripts
+If uploads fail, check the storage settings. If a document stays queued, check that `celery-worker` is running.
 
-### AI And Document Processing
+Already have a database from an older version? Run the newer files in `backend/migrations/` in date order.
 
-- Sentence Transformers for local embeddings
-- Optional OpenAI, Azure OpenAI, or Anthropic integration for response refinement
-- pypdf and python-docx for document text extraction
-- Workspace-specific embedding training support
+## Where things are
 
-## Installation And Setup
-
-These steps match the current Docker-based setup in this repository.
-
-### Prerequisites
-
-- Docker Desktop
-- A PostgreSQL database URL; the project is wired for Supabase by default
-- A configured object storage target in `backend/.env` if you want file uploads to work end-to-end
-
-### Quick Start
-
-1. Copy `backend/.env.example` to `backend/.env`.
-2. Set at least the following values in `backend/.env`:
-  - `DATABASE_URL`
-  - `JWT_SECRET`
-  - storage configuration values required by your environment
-3. From the repository root, start the full stack:
-
-```bash
-docker compose up --build
+```text
+backend/api/         routes
+backend/tasks/       indexing and chat jobs
+backend/utils/       retrieval, embeddings, text extraction, reminders
+backend/migrations/  SQL changes by date
+frontend/src/pages/  one file per screen
 ```
-
-4. Open [http://localhost:3000](http://localhost:3000).
-
-### Optional Docker Profiles
-
-- Use `docker compose --profile local-db up --build` to start with a local Postgres container instead of Supabase.
-- Use `docker compose --profile schedule up --build` to run scheduled embedding refresh with Celery Beat.
-
-### Additional Setup Notes
-
-- If storage is not configured, uploads will fail.
-- If documents remain stuck in queue, verify that the `celery-worker` service is running.
-- For troubleshooting, environment details, and AI-off validation, see [SETUP.md](SETUP.md).
-
-## Required Dependencies
-
-### Runtime Dependencies
-
-- Python backend dependencies are defined in `backend/requirements.txt`
-- Frontend dependencies are defined in `frontend/package.json`
-- Docker Compose orchestrates frontend, backend, Redis, and optional local database services
-
-### Key Backend Packages
-
-- `fastapi`
-- `uvicorn`
-- `sqlalchemy`
-- `psycopg2-binary`
-- `celery`
-- `redis`
-- `pgvector`
-- `sentence-transformers`
-- `scikit-learn`
-- `torch`
-- `boto3`
-- `pypdf`
-- `python-docx`
-
-### Key Frontend Packages
-
-- `react`
-- `react-dom`
-- `react-router-dom`
-- `lucide-react`
-- `tailwindcss`
-
-## Test User Credentials
-
-This repository includes demo seed tooling for a Golden Crust Bakery dataset.
-
-- Demo seed generator: `demo_seed/generate_seed.py`
-- Demo password for all seeded accounts: `BakeryDemo1!`
-
-Example test users:
-
-- `maria.santos` / `BakeryDemo1!`
-- `james.chen` / `BakeryDemo1!`
-- `aisha.patel` / `BakeryDemo1!`
-
-The demo seed includes multiple workspaces, documents, tasks, and activity history for end-to-end testing and demos.
-
-## Demo Scenarios And Test Cases
-
-These are practical demo paths for the final presentation.
-
-1. Upload and organize a new document.
-  - Upload one of the sample files from `demo_seed/files/`.
-  - Show indexing progress and the suggested destination folder.
-
-2. Ask Posy a document-based question.
-  - Select a bakery document such as the sourdough recipe or allergen policy.
-  - Ask a question that requires a precise answer from the file.
-  - Confirm that the response is based on selected document context.
-
-3. Run semantic search across workspace knowledge.
-  - Search for a business concept, recipe detail, or compliance term.
-  - Show relevant snippets even when wording in the query does not exactly match the source text.
-
-4. Demonstrate task and reminder support.
-  - Create or open an issue or deadline.
-  - Show assignees, status changes, and reminder behavior informed by content.
-
-5. Show collaboration and visibility.
-  - Switch across workspaces.
-  - Open dashboard activity, notifications, or audit-relevant events to show team awareness.
-
-## Testing
-
-Backend tests currently cover focused logic around document reminder extraction and smart container suggestion behavior.
-
-Run backend tests with:
-
-```bash
-cd backend
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest tests/ -v
-```
-
-Current test files include:
-
-- `backend/tests/test_container_suggestion.py`
-- `backend/tests/test_document_reminders.py`
-
-## Source Code And Repository Structure
-
-- `backend/`: FastAPI API, models, schemas, Celery tasks, embeddings, and utilities
-- `frontend/`: React application and user interface
-- `demo_seed/`: demo account and document generation for presentation scenarios
-- `docs/`: project assets including banner artwork
-- `SETUP.md`: detailed environment and troubleshooting notes

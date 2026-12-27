@@ -1854,7 +1854,7 @@ def _build_assistant_message_content(
 
     if _is_simple_greeting_or_small_talk(query_text):
         return (
-            "Hi! I'm Posy. Ask me anything about your documents—I can search, summarize, or answer questions using what you've uploaded here.",
+            "Hi! I'm Posy. Ask me anything about your documents. I can search, summarize, or answer questions using what you've uploaded here.",
             [],
             [],
             False,
