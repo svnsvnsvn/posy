@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="docs/banner.png" alt="The Posy sign in page, with a crayon drawing of a pink flower next to the form" width="100%" />
+  <img src="docs/banner.png" alt="Posy. Ask your team's documents. A crayon bouquet wrapped in a printed page, with one line highlighted in yellow." width="100%" />
 </p>
 
-# Posy
+The answer is already in one of your team's files. Posy finds it, writes it out and shows you which file it came from.
 
-Posy answers questions from your team's own documents. You upload files to a shared workspace, pick the ones you care about and ask. The answer comes back with the documents it used.
+<p align="center">
+  <img src="docs/chat.png" alt="Posy's chat. Someone asks for the last day to order and Posy answers December 20, with the file Holiday hours.pdf under the answer." width="100%" />
+</p>
 
-A posy is a small bouquet. It's also an old word for a short line engraved inside a ring.
-
-Ann Ubaka, Brittany Lee and Eltonia Leonard built it as their senior capstone at Jacksonville University.
+The shop and its files are made up for the picture.
 
 ## What it does
 
@@ -83,3 +83,9 @@ backend/utils/       retrieval, embeddings, text extraction, reminders
 backend/migrations/  SQL changes by date
 frontend/src/pages/  one file per screen
 ```
+
+## Who made it
+
+Ann Ubaka, Brittany Lee and Eltonia Leonard, for their senior capstone at Jacksonville University.
+
+A posy is a small bouquet. It's also an old word for a short line engraved inside a ring.

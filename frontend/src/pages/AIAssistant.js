@@ -807,7 +807,7 @@ function AIAssistant() {
               <div className="posy-thread-list">
                 {messages.map((message) => (
                   <article key={message.id} className={`posy-message ${message.role}`}>
-                    <div className="posy-message-avatar">{message.role === 'user' ? <User size={14} /> : 'A'}</div>
+                    <div className="posy-message-avatar">{message.role === 'user' ? <User size={14} /> : 'P'}</div>
                     <div className="posy-message-body">
                       {message.role === 'assistant' ? (
                         <IssueDescriptionMarkdown
@@ -833,7 +833,7 @@ function AIAssistant() {
 
                 {loading && (
                   <article className="posy-message assistant">
-                    <div className="posy-message-avatar">A</div>
+                    <div className="posy-message-avatar">P</div>
                     <div className="posy-message-body">
                       <div className="typing-indicator">
                         <span></span>
