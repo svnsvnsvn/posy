@@ -5,10 +5,10 @@
 The answer is already in one of your team's files. Posy finds it, writes it out and shows you which file it came from.
 
 <p align="center">
-  <img src="docs/chat.png" alt="Posy's chat. Someone asks for the last day to order and Posy answers December 20, with the file Holiday hours.pdf under the answer." width="100%" />
+  <img src="docs/chat.png" alt="A chat in Posy. Someone asks for the last day to order and Posy answers December 20, with the file Holiday hours.pdf under it." width="100%" />
 </p>
 
-The shop and its files are made up for the picture.
+The shop and its files are made up for the pictures.
 
 ## What it does
 
@@ -19,6 +19,10 @@ The shop and its files are made up for the picture.
 - **Share workspaces** with roles, invitations, notifications and an activity log.
 
 ## How it works
+
+<p align="center">
+  <img src="docs/how.png" alt="Three steps. Add your files, ask a question, see where the answer came from." width="100%" />
+</p>
 
 1. An upload goes to object storage and a Celery job picks it up.
 2. The job pulls out the text and splits it into 500 character chunks that overlap by 100.
