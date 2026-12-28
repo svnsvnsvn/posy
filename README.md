@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.jpg" alt="Pink crayon flowers drawn on a page of a 1756 dictionary. Next to them is the entry for posy, with the meaning a bunch of flowers marked in yellow." width="100%" />
+  <img src="docs/landing.png" alt="The Posy home page. It says Ask your team's documents next to a chat where Posy answers a question and lists the file it used." width="100%" />
 </p>
 
 # Posy
@@ -7,7 +7,7 @@
 The answer is already in one of your team's files. Posy finds it, writes it out and shows you which file it came from.
 
 <p align="center">
-  <img src="docs/chat.png" alt="A chat in Posy. Someone asks for the last day to order and Posy answers December 20, with the file Holiday hours.pdf under it." width="100%" />
+  <img src="docs/chat.png" alt="The chat screen in Posy. Past chats are on the left, the conversation is in the middle and the files Posy can use are on the right." width="100%" />
 </p>
 
 The shop and its files are made up for the picture.
@@ -89,5 +89,3 @@ frontend/src/pages/  one file per screen
 ## Who made it
 
 Ann Ubaka, Brittany Lee and Eltonia Leonard, for their senior capstone at Jacksonville University.
-
-The page up top is from volume 2 of Samuel Johnson's *A Dictionary of the English Language*, 1756, [scanned by the Internet Archive](https://archive.org/details/dictionaryofengl02john).

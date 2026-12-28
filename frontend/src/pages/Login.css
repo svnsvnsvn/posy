@@ -21,11 +21,11 @@
   --login-text-muted: #6b6b78;
   --login-text-subtle: #ababb4;
 
-  --login-rose-50: #fdf5f8;
-  --login-rose-100: #f5e3ea;
-  --login-rose-200: #ebc7d8;
-  --login-rose-300: #e0a8c2;
-  --login-rose-500: #b26c82;
+  --login-rose-50: #fff3f8;
+  --login-rose-100: #ffe6ef;
+  --login-rose-200: #ffc9dc;
+  --login-rose-300: #ff9fc2;
+  --login-rose-500: #d92f7a;
 
   --login-success: #3c7a5a;
 
@@ -126,11 +126,15 @@
   gap: var(--login-s-8);
 }
 
-.login-brand-name {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 300;
-  color: var(--login-text);
+.login-brand-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  color: #1b3a24;
+}
+
+.dark .login-brand-logo {
+  color: #ffe3ec;
 }
 
 .login-brand-center {

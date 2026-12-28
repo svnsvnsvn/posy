@@ -63,7 +63,7 @@ function UserSettings() {
     const value = getComputedStyle(document.documentElement)
       .getPropertyValue('--accent-primary')
       .trim();
-    return normalizeHexColor(value) || '#8F2F5A';
+    return normalizeHexColor(value) || '#D92F7A';
   };
 
   const selectedAccent = normalizeHexColor(accentColor) || getDefaultAccent();

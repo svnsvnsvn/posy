@@ -1,267 +1,85 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ArrowRight,
-  BadgeCheck,
-  Bolt,
-  FileText,
-  Lock,
-  Puzzle,
-  Moon,
-  Search,
-  Sparkles,
-  Sun,
-  Users,
-} from 'lucide-react';
-import posyLogo from '../posy_logo.png';
+import { Link } from 'react-router-dom';
+import { Moon, Sun } from 'lucide-react';
+import Logo, { LogoMark } from '../components/Logo';
+import chatLight from '../chat_light.png';
+import chatDark from '../chat_dark.png';
+import chatLightPhone from '../chat_light_phone.png';
+import chatDarkPhone from '../chat_dark_phone.png';
 import './Landing.css';
 
+const FEATURES = [
+  ['Chat', 'Pick the files that matter and ask in plain words. Every answer lists the files it came from.'],
+  ['Search', 'Look for exact words across everything your team has uploaded.'],
+  ['Folders', 'Posy suggests where a new file belongs and tells you when you already have a near copy.'],
+  ['Tasks', 'Hand out work with due dates. Posy suggests reminders from what your files say.'],
+  ['Workspaces', 'Give each team its own space with roles, invites and an activity log.'],
+];
+
 function Landing() {
-  const [darkMode, setDarkMode] = useState(false);
-
-  const navigateTo = (path) => {
-    window.location.href = path;
-  };
-
-  const toggleDarkMode = () => {
-    const nextMode = !darkMode;
-    setDarkMode(nextMode);
-    localStorage.setItem('darkMode', String(nextMode));
-    if (nextMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  };
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('darkMode') === 'true');
 
   useEffect(() => {
-    const savedMode = localStorage.getItem('darkMode') === 'true';
-    setDarkMode(savedMode);
-    if (savedMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: '0px 0px -48px 0px',
-      }
-    );
-
-    const revealItems = document.querySelectorAll('.landing-reveal');
-    revealItems.forEach((element) => observer.observe(element));
-
-    return () => observer.disconnect();
-  }, []);
+    document.documentElement.classList.toggle('dark', darkMode);
+    localStorage.setItem('darkMode', String(darkMode));
+  }, [darkMode]);
 
   return (
-    <div className="landing-page">
-      <nav className="landing-nav">
-        <div className="landing-nav-inner">
-          <a href="#top" className="landing-brand" aria-label="Posy home">
-            <img src={posyLogo} alt="Posy" className="landing-brand-logo" />
-            <span className="landing-brand-wordmark">Posy</span>
-          </a>
-          <div className="landing-nav-links" aria-label="Landing navigation">
-            <a href="#philosophy" className="landing-nav-link">Philosophy</a>
-            <a href="#security" className="landing-nav-link">Security</a>
-            <a href="#enterprise" className="landing-nav-link">Enterprise</a>
+    <div className="landing">
+      <header className="landing-hero">
+        <nav className="landing-nav" aria-label="Main">
+          <Link to="/" aria-label="Posy home"><Logo className="landing-logo" /></Link>
+          <div>
             <button
               type="button"
-              className="landing-nav-icon"
+              className="landing-theme"
               aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={darkMode ? 'Light Mode' : 'Dark Mode'}
-              onClick={toggleDarkMode}
+              onClick={() => setDarkMode(!darkMode)}
             >
-              {darkMode ? <Sun size={16} /> : <Moon size={16} />}
+              {darkMode ? <Sun size={20} /> : <Moon size={20} />}
             </button>
-            <button onClick={() => navigateTo('/login')} className="landing-nav-link-btn" type="button">
-              Login
-            </button>
-            <button onClick={() => navigateTo('/login')} className="landing-nav-cta" type="button">
-              Create Account
-            </button>
+            <Link to="/login" className="landing-login">Log in</Link>
           </div>
+        </nav>
+
+        <LogoMark className="landing-flower" />
+
+        <div className="landing-intro">
+          <h1>Ask your team’s documents.</h1>
+          <p>Someone already wrote the answer down. Posy finds it and shows you which file it came from.</p>
+          <Link to="/login" className="landing-start">Get started</Link>
         </div>
-      </nav>
+        <picture className="landing-chat">
+          <source media="(max-width: 600px)" width="390" height="652" srcSet={darkMode ? chatDarkPhone : chatLightPhone} />
+          <img
+            src={darkMode ? chatDark : chatLight}
+            width="783"
+            height="548"
+            alt="A chat in Posy. Someone asks for the last day to order for the holidays. Posy answers December 20 and lists the file Holiday hours.pdf under it."
+          />
+        </picture>
+      </header>
 
-      <main id="top" className="landing-main">
-        <section className="landing-hero">
-          <span className="landing-hero-eyebrow">Internal Intelligence</span>
-          <h1 className="landing-hero-title">
-            The warm heart
-            <br />
-            <em>of your work.</em>
-          </h1>
-          <p className="landing-hero-subtitle">
-            Posy is your organization&apos;s private work brain: secure, elegant, and designed for teams that need trusted answers from internal knowledge.
-          </p>
-
-          <div className="landing-hero-demo">
-            <div className="landing-demo-card">
-              <div className="landing-demo-search">
-                <span className="landing-demo-search-icon" aria-hidden="true">
-                  <Search size={16} />
-                </span>
-                <span className="landing-demo-search-text">Ask Posy about our Q3 goals...</span>
-                <button className="landing-demo-send" type="button" aria-label="Send query">
-                  <ArrowRight size={16} />
-                </button>
-              </div>
-
-              <div className="landing-demo-answer">
-                <span className="landing-demo-answer-icon" aria-hidden="true">
-                  <Sparkles size={16} />
-                </span>
-                <p>
-                  Based on <span className="landing-chip">All-Hands_July.pdf</span> and <span className="landing-chip">Slack #strategy</span>, Q3 focus is
-                  <strong> operational resilience</strong> and expansion of the <strong>Enterprise Beta</strong>.
-                </p>
-              </div>
-            </div>
-          </div>
+      <main>
+        <section className="landing-features">
+          <h2>What Posy does</h2>
+          <dl>
+            {FEATURES.map(([name, text]) => (
+              <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
+            ))}
+          </dl>
         </section>
 
-        <section id="philosophy" className="landing-thoughtful landing-reveal">
-          <div className="landing-thoughtful-visual">
-            <div className="landing-visual-gradient" />
-            <div className="landing-vault-badge">
-              <div className="landing-vault-icon" aria-hidden="true">
-                <Lock size={14} />
-              </div>
-              <div>
-                <div className="landing-vault-title">Security-First Controls</div>
-                <p>Built with access boundaries, document ownership controls, and safe-failure behavior for production teams.</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="landing-thoughtful-content">
-            <h2>
-              Not just smart.
-              <br />
-              <em>Thoughtful.</em>
-            </h2>
-            <p>
-              Posy feels less like a chatbot and more like a careful teammate. It understands context across documents, messages, and project memory.
-            </p>
-            <p>
-              Upload SOPs, meeting notes, and drafts. Posy helps teams find and summarize internal knowledge with clear permission boundaries.
-            </p>
-
-            <div className="landing-trust-grid">
-              <article className="landing-trust-card">
-                <div className="landing-trust-icon" aria-hidden="true">
-                  <FileText size={16} />
-                </div>
-                <h3>Multi-Format Documents</h3>
-                <p>Bring documents and team knowledge into one searchable internal workspace.</p>
-              </article>
-              <article className="landing-trust-card">
-                <div className="landing-trust-icon" aria-hidden="true">
-                  <BadgeCheck size={16} />
-                </div>
-                <h3>Permission-Aware Access</h3>
-                <p>Workspace and user-level access controls help teams separate sensitive information.</p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section id="security" className="landing-quiet">
-          <div className="landing-quiet-inner">
-            <header className="landing-quiet-header landing-reveal">
-              <div>
-                <h2>
-                  Built for the
-                  <br />
-                  <em>Quiet Hours</em>
-                </h2>
-                <p>
-                  Posy is designed for focused work: low-noise visual language, robust dark mode, and high clarity when the rest of the stack feels loud.
-                </p>
-              </div>
-              <a href="#enterprise" className="landing-quiet-link">
-                Explore Technical Specs
-                <ArrowRight size={14} />
-              </a>
-            </header>
-
-            <div className="landing-bento">
-              <article className="landing-bento-card landing-bento-semantic landing-reveal">
-                <span className="landing-bento-icon landing-bento-icon-rose" aria-hidden="true">
-                  <Sun size={16} />
-                </span>
-                <h3>Semantic Understanding</h3>
-                <p>Posy interprets intent, context, and relation between sources, not just keyword overlap.</p>
-                <div className="landing-bento-tags">
-                  <span>Vector_Embeddings</span>
-                  <span>RAG_Pipeline</span>
-                  <span>Scoped_Access</span>
-                </div>
-              </article>
-
-              <article className="landing-bento-card landing-bento-summaries landing-reveal landing-delay-1">
-                <span className="landing-bento-icon landing-bento-icon-gold" aria-hidden="true">
-                  <Bolt size={16} />
-                </span>
-                <h3>Instant Summaries</h3>
-                <p>Convert long transcripts and docs into clear decisions, actions, and owners in seconds.</p>
-                <div className="landing-bento-accent" />
-              </article>
-
-              <div className="landing-bento-bottom">
-                <article className="landing-bento-card landing-reveal landing-delay-2">
-                  <span className="landing-bento-icon landing-bento-icon-green" aria-hidden="true">
-                    <Users size={16} />
-                  </span>
-                  <h3>Team Permissions</h3>
-                  <p>Granular workspace access ensures teams only see what they are authorized to view.</p>
-                </article>
-
-                <article className="landing-bento-card landing-bento-integration landing-reveal landing-delay-3">
-                  <h3>Native Integration</h3>
-                  <p>Designed to fit existing knowledge workflows without forcing teams into a new operating model.</p>
-                  <Puzzle className="landing-bento-puzzle" size={72} />
-                </article>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="enterprise" className="landing-cta">
-          <img src={posyLogo} alt="Posy" className="landing-cta-logo landing-reveal" />
-          <h2 className="landing-reveal">Let&apos;s grow your collective mind.</h2>
-          <p className="landing-reveal">
-            Join the private beta for organizations that value clarity, security, and elegant internal tooling.
-          </p>
-          <form className="landing-cta-form landing-reveal" onSubmit={(event) => event.preventDefault()}>
-            <input type="email" placeholder="work@company.com" aria-label="Work email" />
-            <button type="button" onClick={() => navigateTo('/login')}>Get Early Access</button>
-          </form>
+        <section className="landing-files">
+          <h2>Where your files go</h2>
+          <p>Your files stay in the storage your team sets up. By default, the search index is built on your own server too.</p>
+          <p>If your team turns on a language model to write answers, only the passages it needs are sent to that provider. Leave it off and Posy shows you the passages instead.</p>
         </section>
       </main>
 
       <footer className="landing-footer">
-        <div className="landing-footer-inner">
-          <div className="landing-footer-brand">
-            <img src={posyLogo} alt="Posy" className="landing-footer-logo" />
-            <span>Posy</span>
-          </div>
-          <p>
-            A warm, private knowledge assistant for organizations that care about people, process, and data trust.
-          </p>
-        </div>
-        <div className="landing-footer-bottom">© 2026 Posy. Secure by design.</div>
+        <Logo className="landing-logo" />
+        <p>Made by Ann Ubaka, Brittany Lee and Eltonia Leonard. The shop in the picture is made up.</p>
       </footer>
     </div>
   );

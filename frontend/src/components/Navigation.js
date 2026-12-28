@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Bell, Moon, Sun, LogOut, Settings, Search, X } from 'lucide-react';
-import posyFlower from '../posy_logo.png';
+import { LogoMark } from './Logo';
 import { applyAccentColor, normalizeHexColor } from '../utils/accentAccessibility';
 import './Navigation.css';
 
@@ -253,12 +253,7 @@ function Navigation({ user, onLogout }) {
           className="nav-logo"
           aria-label="Posy home"
         >
-          <img
-            src={posyFlower}
-            alt="Posy"
-            className="nav-logo-img"
-            draggable={false}
-          />
+          <LogoMark className="nav-logo-img" />
         </Link>
 
         <div className="nav-links" aria-label="Primary navigation">

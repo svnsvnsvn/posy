@@ -234,7 +234,7 @@ export const buildAccentSet = (hex, theme) => {
 export const applyAccentColor = (color) => {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
-  const nextColor = normalizeHexColor(color || getDefaultAccent());
+  const nextColor = normalizeHexColor(color);
   const customVars = [
     '--accent-primary-custom',
     '--accent-hover-custom',
@@ -249,7 +249,12 @@ export const applyAccentColor = (color) => {
   ];
 
   if (!nextColor) {
+    // nobody picked a color, so Posy's own pink from index.css shows
     customVars.forEach((key) => root.style.removeProperty(key));
+    try {
+      localStorage.removeItem(ACCENT_CACHE_KEY);
+      localStorage.removeItem(ACCENT_COLOR_KEY);
+    } catch (_) {}
     return;
   }
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { parseApiErrorMessage } from '../utils/apiError';
 import { applyAccentColor, normalizeHexColor, USER_ACCENT_STORAGE_KEY } from '../utils/accentAccessibility';
+import Logo from '../components/Logo';
 import posyLogo from '../posy_logo.png';
 import './Login.css';
 
@@ -210,7 +211,7 @@ function Login({ onLogin }) {
       <div className="login-card">
         <aside className="login-brand-panel">
           <div className="login-brand-header">
-            <span className="login-brand-name">Posy</span>
+            <Logo className="login-brand-logo" />
           </div>
 
           <div className="login-brand-center" aria-hidden="true">
