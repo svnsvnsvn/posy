@@ -1,3 +1,4 @@
+from pydantic import Field
 from pydantic_settings import BaseSettings
 from dotenv import load_dotenv
 import os
@@ -31,7 +32,7 @@ class Settings(BaseSettings):
     db_pool_recycle_seconds: int = int(os.getenv("DB_POOL_RECYCLE_SECONDS", "300"))
     
     # JWT Authentication
-    jwt_secret: str = os.getenv("JWT_SECRET", "dev-secret-key-change-in-production")
+    jwt_secret: str = Field(min_length=16)
     jwt_algorithm: str = "HS256"
     jwt_expiration: int = 3600
     
