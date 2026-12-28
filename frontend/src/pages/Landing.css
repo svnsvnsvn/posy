@@ -1,10 +1,10 @@
 .landing {
   --ground: #ffd3e2;
   --flower: #f4689f;
-  --ink: #1b3a24;
-  --soft: #45604c;
+  --ink: #4a1033;
+  --soft: #7b4a66;
   --page: #ffffff;
-  --button: #1b3a24;
+  --button: #4a1033;
   --on-button: #ffffff;
   /* the app leaves room up top for its own menu, this page doesn't have one */
   margin-top: calc(-1 * var(--nav-height));
@@ -17,13 +17,13 @@
 }
 
 .dark .landing {
-  --ground: #143020;
+  --ground: #35102a;
   --flower: #f4689f;
   --ink: #ffe3ec;
-  --soft: #b9cdbd;
-  --page: #0d2115;
+  --soft: #d9b3c6;
+  --page: #210a1a;
   --button: #ffb3cc;
-  --on-button: #143020;
+  --on-button: #35102a;
 }
 
 .landing a { color: inherit; text-decoration: none; }
