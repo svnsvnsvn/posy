@@ -1,6 +1,8 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Posy. Ask your team's documents. A crayon bouquet wrapped in a printed page, with one line highlighted in yellow." width="100%" />
+  <img src="docs/banner.jpg" alt="Pink crayon flowers drawn on a page of a 1756 dictionary. Next to them is the entry for posy, with the meaning a bunch of flowers marked in yellow." width="100%" />
 </p>
+
+# Posy
 
 The answer is already in one of your team's files. Posy finds it, writes it out and shows you which file it came from.
 
@@ -8,7 +10,7 @@ The answer is already in one of your team's files. Posy finds it, writes it out 
   <img src="docs/chat.png" alt="A chat in Posy. Someone asks for the last day to order and Posy answers December 20, with the file Holiday hours.pdf under it." width="100%" />
 </p>
 
-The shop and its files are made up for the pictures.
+The shop and its files are made up for the picture.
 
 ## What it does
 
@@ -19,10 +21,6 @@ The shop and its files are made up for the pictures.
 - **Share workspaces** with roles, invitations, notifications and an activity log.
 
 ## How it works
-
-<p align="center">
-  <img src="docs/how.png" alt="Three steps. Add your files, ask a question, see where the answer came from." width="100%" />
-</p>
 
 1. An upload goes to object storage and a Celery job picks it up.
 2. The job pulls out the text and splits it into 500 character chunks that overlap by 100.
@@ -92,4 +90,4 @@ frontend/src/pages/  one file per screen
 
 Ann Ubaka, Brittany Lee and Eltonia Leonard, for their senior capstone at Jacksonville University.
 
-A posy is a small bouquet. It's also an old word for a short line engraved inside a ring.
+The page up top is from volume 2 of Samuel Johnson's *A Dictionary of the English Language*, 1756, [scanned by the Internet Archive](https://archive.org/details/dictionaryofengl02john).
